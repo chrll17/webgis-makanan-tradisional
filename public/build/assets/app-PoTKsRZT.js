@@ -1,0 +1,1 @@
+delete L.Icon.Default.prototype._getIconUrl,L.Icon.Default.mergeOptions({iconRetinaUrl:`/build/assets/marker-icon-2x-_ZA0WGCc.png`,iconUrl:`/build/assets/marker-icon-hN30_KVU.png`,shadowUrl:`/build/assets/marker-shadow-f7SaPCxT.png`});
