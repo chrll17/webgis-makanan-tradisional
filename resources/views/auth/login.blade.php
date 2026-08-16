@@ -59,6 +59,21 @@
                     </button>
                 </div>
             </form>
+
+            <!-- ====== AWAL TOMBOL LOGIN GOOGLE ====== -->
+            <div class="mt-6 flex items-center justify-center space-x-4">
+                <span class="h-px w-full bg-gray-800"></span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 whitespace-nowrap">Atau masuk dengan</span>
+                <span class="h-px w-full bg-gray-800"></span>
+            </div>
+
+            <div class="mt-6">
+                <a href="{{ route('google.login') }}" class="w-full bg-darkerBg border border-gray-700 hover:border-gray-500 hover:bg-gray-800 text-white font-semibold text-base py-3 rounded-xl transition flex items-center justify-center gap-3">
+                    <i class="fa-brands fa-google text-[#EA4335]"></i>
+                    Google
+                </a>
+            </div>
+            <!-- ====== AKHIR TOMBOL LOGIN GOOGLE ====== -->
             
             <div class="mt-6 text-center text-sm text-gray-400 border-t border-gray-800 pt-6">
                 Belum punya akun? 

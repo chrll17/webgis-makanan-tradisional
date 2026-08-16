@@ -7,10 +7,11 @@
     "license": "MIT",
     "require": {
         "php": "^8.3",
+        "ext-intl": "*",
         "filament/filament": "*",
         "laravel/framework": "^13.8",
-        "laravel/tinker": "^3.0",
-        "ext-intl": "*"
+        "laravel/socialite": "*",
+        "laravel/tinker": "^3.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -87,7 +88,8 @@
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
-        }
+        },
+        "process-timeout": 6000
     },
     "minimum-stability": "stable",
     "prefer-stable": true

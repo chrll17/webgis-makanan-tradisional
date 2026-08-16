@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\PostingMakananController;
+use App\Http\Controllers\GoogleController;
 
 Route::controller(BerandaController::class)->group(function(){
     Route::get('/','index')->name('berandaindex');
@@ -37,4 +38,9 @@ Route::middleware('guest')->controller(AuthController::class)->group(function(){
     route::get('/login','showLogin')->name('auth.showlogin');
     route::post('/register','register')->name('register');
     route::post('/login','login')->name('login');
+});
+
+Route::middleware('guest')->controller(GoogleController::class)->group(function () {
+    Route::get('/auth/google','redirectToGoogle')->name('google.login');
+    Route::get('/auth/google/callback','handleGoogleCallback');
 });
