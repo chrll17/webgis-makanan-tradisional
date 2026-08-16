@@ -36,7 +36,7 @@ class AuthController extends Controller
 
         if(auth::attempt($credentials)){
             $request->session()->regenerate();
-            return redirect()->route('berandaindex');
+            return redirect()->intended(route('berandaindex'));
         }
         throw ValidationException::withMessages([
             'email'=>'email/password salah'

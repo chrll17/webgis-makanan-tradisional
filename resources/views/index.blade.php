@@ -11,24 +11,22 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-{{-- untuk menampilkan marker --}}
+    <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
-
-<!-- Leaflet MarkerCluster CSS & JS -->
+    <!-- Leaflet MarkerCluster CSS & JS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.min.css" />
 
-{{-- end untuk menampilkan marker --}}
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: { sans: ['Inter', 'sans-serif'] },
                     colors: {
-                        primary: '#FFB800', // Warna kuning/emas utama
+                        primary: '#FFB800', 
                         primaryHover: '#E6A600',
-                        darkBg: '#121212', // Background utama
-                        cardBg: '#1E1E1E', // Background kartu
+                        darkBg: '#121212', 
+                        cardBg: '#1E1E1E', 
                         darkerBg: '#0A0A0A'
                     }
                 }
@@ -36,49 +34,32 @@
         }
     </script>
     <style>
-        /* Custom scrollbar untuk estetika gelap */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #121212; }
         ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #555; }
 
-        /* Styling Custom Leaflet untuk Dark Theme */
         .leaflet-popup-content-wrapper, .leaflet-popup-tip {
-            background-color: #1E1E1E !important; /* Warna cardBg */
-            color: #D1D5DB !important; /* text-gray-300 */
+            background-color: #1E1E1E !important; 
+            color: #D1D5DB !important; 
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5) !important;
         }
         .leaflet-popup-content-wrapper {
-            border: 1px solid #374151 !important; /* border-gray-700 */
+            border: 1px solid #374151 !important; 
             border-radius: 0.75rem !important;
         }
         .leaflet-popup-close-button {
-            color: #FFB800 !important; /* Warna primary */
+            color: #FFB800 !important; 
         }
         .leaflet-popup-content b {
             color: #FFFFFF !important;
         }
 
-        /* Menyembunyikan scrollbar untuk Chrome, Safari dan Opera */
-        .hide-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        /* Menyembunyikan scrollbar untuk IE, Edge dan Firefox */
-        .hide-scrollbar {
-            -ms-overflow-style: none;  /* IE and Edge */
-            scrollbar-width: none;  /* Firefox */
-        }
-        /* CSS untuk menyembunyikan scrollbar pada slider foto */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;  /* IE and Edge */
-            scrollbar-width: none;  /* Firefox */
-        }
-        html {
-            scroll-behavior: smooth;
-        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        html { scroll-behavior: smooth; }
     </style>
 </head>
 <body class="bg-darkBg text-gray-300 font-sans antialiased">
@@ -88,7 +69,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <!-- Logo -->
-                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer">
+                <a href="{{ route('berandaindex') }}" class="flex-shrink-0 flex items-center gap-3 cursor-pointer">
                     <div class="w-10 h-10 bg-primary rounded flex items-center justify-center text-darkBg font-bold text-xl">
                         <i class="fa-solid fa-map-location-dot"></i>
                     </div>
@@ -96,8 +77,9 @@
                         <h1 class="text-white font-bold text-lg leading-tight">SIG KULINER</h1>
                         <p class="text-[10px] text-gray-400">Pemetaan Makanan Tradisional Tuban</p>
                     </div>
-                </div>
-                <!-- Menu -->
+                </a>
+
+                <!-- Menu Desktop -->
                 <div class="hidden md:block">
                     <div class="flex items-baseline space-x-8">
                         <a href="#beranda" class="nav-item text-gray-300 hover:text-white transition px-3 py-2 rounded-md text-sm font-medium">Beranda</a>
@@ -105,8 +87,9 @@
                         <a href="#lihatmakanan" class="nav-item text-gray-300 hover:text-white transition px-3 py-2 rounded-md text-sm font-medium">Daftar Makanan</a>
                     </div>
                 </div>
-                <!-- Button -->
-                <div class="flex items-center gap-4">
+
+                <!-- Button Actions & Mobile Toggle -->
+                <div class="flex items-center gap-3 sm:gap-4">
                     @auth
                         <div class="relative" id="profile-dropdown-container">
                             <button onclick="toggleDropdown()" class="flex items-center gap-2 bg-gray-800/50 hover:bg-gray-800 border border-gray-700 p-1.5 pr-3 rounded-full transition focus:outline-none group">
@@ -129,7 +112,7 @@
                                     <i class="fa-solid fa-clock-rotate-left text-xs w-4"></i> Riwayat Usulan
                                 </a>
                                 
-                                @if(Auth::user()->can('access_panel')) {{-- Sesuaikan dengan policy/role kamu --}}
+                                @if(Auth::user()->can('access_panel'))
                                 <a href="/admin" target="_blank" class="flex items-center gap-2 px-4 py-2.5 text-sm text-gray-300 hover:bg-gray-800 hover:text-primary transition">
                                     <i class="fa-solid fa-gauge text-xs w-4"></i> Panel Admin
                                 </a>
@@ -146,18 +129,24 @@
                             </div>
                         </div>
                     @else
-                        <a href="{{ route('login') }}" class="bg-transparent hover:bg-gray-800 border border-gray-700 hover:border-gray-600 text-white font-semibold px-4 py-2 rounded-xl text-sm transition shadow-md flex items-center gap-2">
-                            <i class="fa-solid fa-right-to-bracket text-xs text-primary"></i> Masuk
+                        <a href="{{ route('login') }}" class="bg-transparent hover:bg-gray-800 border border-gray-700 hover:border-gray-600 text-white font-semibold px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm transition shadow-md flex items-center gap-2">
+                            <i class="fa-solid fa-right-to-bracket text-primary"></i> Masuk
                         </a>
                     @endauth
+
+                    <!-- Mobile Menu Button (Hamburger) -->
+                    
                 </div>
             </div>
         </div>
+
+        <!-- Mobile Menu Dropdown -->
+        
     </nav>
 
     <!-- HERO SECTION -->
     <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden" id="beranda">
-        <!-- Background Image (Placeholder menggunakan gambar lanskap gelap) -->
+        <!-- Background Image -->
         <div class="absolute inset-0 z-0" >
             <img src="https://images.unsplash.com/photo-1542314831-c6a4d14fa0fa?q=80&w=2070&auto=format&fit=crop" alt="Background Tuban" class="w-full h-full object-cover opacity-30">
             <div class="absolute inset-0 bg-gradient-to-r from-darkBg via-darkBg/90 to-transparent"></div>
@@ -165,35 +154,35 @@
 
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="lg:w-2/3">
-                <p class="text-primary font-semibold tracking-wider text-sm mb-3">SISTEM INFORMASI GEOGRAFIS</p>
-                <h2 class="text-4xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                <p class="text-primary font-semibold tracking-wider text-xs sm:text-sm mb-3">SISTEM INFORMASI GEOGRAFIS</p>
+                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
                     Pemetaan Makanan<br>Tradisional<br>Kabupaten Tuban
                 </h2>
-                <p class="text-gray-400 text-lg mb-8 max-w-xl line-clamp-3">
+                <p class="text-gray-400 text-base sm:text-lg mb-8 max-w-xl line-clamp-3">
                     Jelajahi kekayaan kuliner tradisional Tuban melalui peta interaktif. Temukan lokasi, cerita, dan kelezatan makanan khas di setiap penjuru daerah.
                 </p>
                 <div class="flex flex-wrap gap-4 mb-12">
-                    <a href="#jelajahipeta" class="bg-primary hover:bg-primaryHover text-darkBg font-semibold px-6 py-3 rounded-md flex items-center gap-2 transition">
+                    <a href="#jelajahipeta" class="bg-primary hover:bg-primaryHover text-darkBg font-semibold px-6 py-3 rounded-md flex items-center gap-2 transition w-full sm:w-auto justify-center">
                         <i class="fa-solid fa-location-dot"></i> Jelajahi Peta
                     </a>
-                    <a href="#lihatmakanan" class="border border-gray-500 hover:border-white text-white font-medium px-6 py-3 rounded-md flex items-center gap-2 transition">
+                    <a href="#lihatmakanan" class="border border-gray-500 hover:border-white text-white font-medium px-6 py-3 rounded-md flex items-center gap-2 transition w-full sm:w-auto justify-center">
                         <i class="fa-solid fa-utensils"></i> Lihat Makanan
                     </a>
                 </div>
 
                 <!-- Stats -->
-                <div class="flex gap-10 border-t border-gray-800 pt-8">
+                <div class="flex flex-wrap gap-8 sm:gap-10 border-t border-gray-800 pt-8">
                     <div>
                         <div class="flex items-center gap-2 text-primary mb-1">
                             <i class="fa-solid fa-location-dot text-xl"></i>
-                            <span class="text-3xl font-bold text-white">{{ $totalPersebaran }}</span>
+                            <span class="text-3xl font-bold text-white">{{ $totalPersebaran ?? 0 }}</span>
                         </div>
                         <p class="text-xs text-gray-400 uppercase tracking-wide">Lokasi Tersebar</p>
                     </div>
                     <div>
                         <div class="flex items-center gap-2 text-primary mb-1">
                             <i class="fa-solid fa-bowl-food text-xl"></i>
-                            <span class="text-3xl font-bold text-white">{{ $totalMakanan }}</span>
+                            <span class="text-3xl font-bold text-white">{{ $totalMakanan ?? 0 }}</span>
                         </div>
                         <p class="text-xs text-gray-400 uppercase tracking-wide">Makanan Tradisional</p>
                     </div>
@@ -202,33 +191,36 @@
         </div>
     </section>
 
-    {{-- PETA --}}
+    {{-- PETA SECTION --}}
     <section class="py-6 bg-darkBg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Panel Kontrol Spasial (Letakkan di atas peta atau di samping sidebar search) -->
-            <div class="bg-cardBg p-3 rounded-xl shadow-lg border border-gray-700 mb-4 flex flex-wrap items-center gap-2 text-xs text-gray-200">
+            <!-- Panel Kontrol Spasial -->
+            <div class="bg-cardBg p-3 rounded-xl shadow-lg border border-gray-700 mb-4 flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-3 text-xs text-gray-200">
                 <span class="font-bold text-primary flex items-center gap-1">
                     <i class="fa-solid fa-location-crosshairs"></i> Radar Kuliner:
                 </span>
                 
-                <select id="select-radius" class="bg-gray-800 border border-gray-600 rounded px-2 py-1 text-white focus:outline-none focus:border-primary">
+                <select id="select-radius" class="bg-gray-800 border border-gray-600 rounded px-2 py-1.5 w-full sm:w-auto text-white focus:outline-none focus:border-primary">
                     <option value="1000">Radius 1 KM</option>
                     <option value="3000" selected>Radius 3 KM</option>
                     <option value="5000">Radius 5 KM</option>
                     <option value="10000">Radius 10 KM</option>
                 </select>
 
-                <button id="btn-gps-search" type="button" class="bg-primary hover:bg-primaryHover text-darkBg font-bold px-3 py-1.5 rounded transition shadow flex items-center gap-1.5">
-                    <i class="fa-solid fa-satellite-dish"></i> Cari di Sekitar Saya
-                </button>
+                <div class="flex gap-2 w-full sm:w-auto">
+                    <button id="btn-gps-search" type="button" class="flex-1 sm:flex-none bg-primary hover:bg-primaryHover text-darkBg font-bold px-3 py-1.5 rounded transition shadow flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-satellite-dish"></i> Cari Sekitar
+                    </button>
 
-                <button id="btn-reset-gps" type="button" class="bg-red-600 hover:bg-red-700 text-white font-bold px-2 py-1.5 rounded transition shadow hidden">
-                    <i class="fa-solid fa-xmark"></i> Reset
-                </button>
+                    <button id="btn-reset-gps" type="button" class="bg-red-600 hover:bg-red-700 text-white font-bold px-3 py-1.5 rounded transition shadow hidden flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i> Reset
+                    </button>
+                </div>
             </div>
+
+            <!-- Canvas Peta -->
             <div class="relative rounded-2xl overflow-hidden border border-gray-700 shadow-2xl mb-8" id="jelajahipeta">
-        
-                <!-- 1. KOTAK PENCARIAN FLOATING (DILETAKKAN DI SINI) -->
+                <!-- Search Box Overlay -->
                 <div class="absolute top-4 left-4 right-4 sm:right-auto sm:w-96 z-[30] space-y-2 pointer-events-auto">
                     <div class="relative flex items-center bg-cardBg/95 backdrop-blur-md border border-gray-700 rounded-xl shadow-2xl overflow-hidden focus-within:border-primary transition duration-300">
                         <div class="pl-4 text-gray-400">
@@ -236,55 +228,55 @@
                         </div>
                         <input type="text" 
                             id="input-search-makanan"
-                            placeholder="Cari sebaran Ampo, Dumbek, atau warung..." 
+                            placeholder="Cari sebaran Ampo, Dumbek..." 
                             class="w-full bg-transparent py-3 px-3 text-xs sm:text-sm text-white placeholder-gray-400 focus:outline-none">
                         <button id="btn-clear-search" class="hidden pr-4 text-gray-500 hover:text-white transition">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
                     </div>
 
-                    <!-- Opsional: Tombol Filter Cepat -->
+                    <!-- Filter Cepat -->
                     <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar text-xs">
-                        <button onclick="filterPeta('semua', this)" class="bg-primary text-darkBg font-bold px-3 py-1 rounded-lg border border-primary shadow transition">
+                        <button onclick="filterPeta('semua', this)" class="bg-primary text-darkBg font-bold px-3 py-1.5 rounded-lg border border-primary shadow transition whitespace-nowrap">
                             Semua
                         </button>
-                        <button onclick="filterPeta('Ampo', this)" class="bg-cardBg/90 hover:bg-gray-800 text-gray-300 font-medium px-3 py-1 rounded-lg border border-gray-700 backdrop-blur-sm transition whitespace-nowrap">
+                        <button onclick="filterPeta('Ampo', this)" class="bg-cardBg/90 hover:bg-gray-800 text-gray-300 font-medium px-3 py-1.5 rounded-lg border border-gray-700 backdrop-blur-sm transition whitespace-nowrap">
                             Ampo
                         </button>
-                        <button onclick="filterPeta('Dumbek', this)" class="bg-cardBg/90 hover:bg-gray-800 text-gray-300 font-medium px-3 py-1 rounded-lg border border-gray-700 backdrop-blur-sm transition whitespace-nowrap">
+                        <button onclick="filterPeta('Dumbek', this)" class="bg-cardBg/90 hover:bg-gray-800 text-gray-300 font-medium px-3 py-1.5 rounded-lg border border-gray-700 backdrop-blur-sm transition whitespace-nowrap">
                             Dumbek
                         </button>
                     </div>
                 </div>
 
-                <!-- 2. CANVAS PETA LEAFLET -->
+                <!-- Map Canvas -->
                 <div id="map" class="w-full h-[500px] lg:h-[600px] z-10"></div>
             
-                <!-- 3. TOMBOL USULKAN TITIK BARU -->
+                <!-- Floating Usulan Button -->
                 <div class="absolute bottom-6 left-6 z-[20]">
                     <a href="{{ route('postingmakananindex') }}" class="bg-primary hover:bg-primaryHover text-darkBg font-bold px-6 py-3 rounded-full flex items-center gap-2 shadow-lg transition">
                         <i class="fa-solid fa-location-dot"></i> Usulkan Titik Baru
                     </a>
                 </div>
-
             </div>
+
+            <!-- Bagian Grid Bawah (Daftar & Usulan) -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8" id="lihatmakanan">
+                
                 {{-- KONTAINER DAFTAR MAKANAN --}}
-                <div class="lg:col-span-2 rounded-2xl p-6">
+                <div class="lg:col-span-2 rounded-2xl p-4 sm:p-6">
                     <div class="flex justify-between items-center mb-6">
-                        <h3 class="text-xl font-bold text-white"><i class="fa-solid fa-fire text-orange-500 mr-2"></i>Daftar Makanan</h3>
+                        <h3 class="text-lg sm:text-xl font-bold text-white"><i class="fa-solid fa-fire text-orange-500 mr-2"></i>Daftar Makanan</h3>
                     </div>
-                    <div class="flex items-center gap-3">
-                        
-                        <button id="btn-prev-daftar" class="w-9 h-9 rounded-full border border-primary text-primary flex items-center justify-center hover:bg-primary hover:text-darkBg transition flex-shrink-0">
+                    
+                    <div class="flex items-center gap-2 sm:gap-3 relative">
+                        <button id="btn-prev-daftar" class="hidden sm:flex w-9 h-9 rounded-full border border-primary text-primary items-center justify-center hover:bg-primary hover:text-darkBg transition flex-shrink-0 z-10 bg-darkBg">
                             <i class="fa-solid fa-chevron-left"></i>
                         </button>
 
-                        <div id="carousel-daftar" class="flex overflow-x-auto gap-4 pb-4 flex-grow snap-x scroll-smooth hide-scrollbar">
-                            {{-- CARD MAKANAN DINAMIS DARI TABEL LOKASI_MAKANAN --}}
-                            @forelse($daftarMakanan as $item)
+                        <div id="carousel-daftar" class="flex overflow-x-auto gap-4 pb-4 flex-grow snap-x scroll-smooth hide-scrollbar w-full">
+                            @forelse($daftarMakanan ?? [] as $item)
                                 @php
-                                    // Handle format foto JSON / Array
                                     $fotoUrl = 'https://via.placeholder.com/500x300?text=No+Image';
                                     if (!empty($item->foto)) {
                                         if (is_array($item->foto) && count($item->foto) > 0) {
@@ -300,31 +292,25 @@
                                     }
                                 @endphp
 
-                                <div class="flex-none w-64 snap-start bg-cardBg rounded-xl overflow-hidden border border-gray-700 hover:border-gray-500 transition group shadow-lg flex flex-col justify-between">
+                                <div class="flex-none w-64 sm:w-72 snap-start bg-cardBg rounded-xl overflow-hidden border border-gray-700 hover:border-gray-500 transition group shadow-lg flex flex-col justify-between">
                                     <div>
                                         <div class="h-40 overflow-hidden relative bg-gray-900">
                                             <img src="{{ $fotoUrl }}" 
                                                  alt="{{ $item->makanan->nama_makanan ?? 'Kuliner' }}" 
                                                  class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
                                                  onerror="this.src='https://via.placeholder.com/500x300?text=Error+Image'">
-                                            
-                                            <span class="absolute top-2 right-2 bg-darkBg/80 backdrop-blur-sm text-primary text-[10px] font-bold px-2 py-0.5 rounded border border-gray-700">
-                                                Kuliner
-                                            </span>
+                                            <span class="absolute top-2 right-2 bg-darkBg/80 backdrop-blur-sm text-primary text-[10px] font-bold px-2 py-0.5 rounded border border-gray-700">Kuliner</span>
                                         </div>
                                         <div class="p-4">
-                                            <h4 class="text-base font-bold text-white mb-1 truncate">
-                                                {{ $item->makanan->nama_makanan ?? 'Tanpa Nama' }}
-                                            </h4>
+                                            <h4 class="text-base font-bold text-white mb-1 truncate">{{ $item->makanan->nama_makanan ?? 'Tanpa Nama' }}</h4>
                                             <p class="text-[11px] text-primary mb-2 flex items-center gap-1 truncate">
                                                 <i class="fa-solid fa-location-dot"></i> {{ $item->lokasi->nama_tempat ?? 'Lokasi Tuban' }}
                                             </p>
                                             <p class="text-xs text-gray-400 mb-3 line-clamp-2">
-                                                {{ $item->deskripsi ?? 'Tidak ada deskripsi tersedia untuk hidangan ini.' }}
+                                                {{ $item->deskripsi ?? 'Tidak ada deskripsi tersedia.' }}
                                             </p>
                                         </div>
                                     </div>
-                                    
                                     <div class="px-4 pb-4 pt-0">
                                         <a href="{{ route('detailmakanan', $item->id) }}" class="text-primary text-xs font-medium hover:text-white flex items-center gap-1 transition">
                                             Lihat Detail <i class="fa-solid fa-arrow-right text-[10px]"></i>
@@ -339,26 +325,25 @@
                             @endforelse
                         </div>
 
-                        <button id="btn-next-daftar" class="w-9 h-9 rounded-full border border-primary text-primary flex items-center justify-center hover:bg-primary hover:text-darkBg transition flex-shrink-0">
+                        <button id="btn-next-daftar" class="hidden sm:flex w-9 h-9 rounded-full border border-primary text-primary items-center justify-center hover:bg-primary hover:text-darkBg transition flex-shrink-0 z-10 bg-darkBg">
                             <i class="fa-solid fa-chevron-right"></i>
                         </button>
-                        
                     </div>
                 </div>
 
-                <div class="lg:col-span-1 flex flex-col">
+                {{-- FEED USULAN WARGA --}}
+                <div class="lg:col-span-1 flex flex-col mt-8 lg:mt-0">
                     <div class="mb-5 border-b border-gray-800 pb-4">
-                        <h3 class="text-xl font-bold text-white flex items-center gap-3">
+                        <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-3">
                             <i class="fa-solid fa-users text-amber-500"></i> Usulan Warga
                         </h3>
                         <p class="text-xs text-gray-400 mt-1.5">Daftar kuliner yang baru saja dibagikan oleh komunitas.</p>
                     </div>
                 
-                    <div class="max-h-[600px] overflow-y-auto pr-2 feed-scroll space-y-4 pb-4">
-                        
-                        @forelse($usulanlist as $usulan)
+                    <div class="max-h-[500px] lg:max-h-[600px] overflow-y-auto pr-2 feed-scroll space-y-4 pb-4">
+                        @forelse($usulanlist ?? [] as $usulan)
+                            <!-- Isi Card Usulan persis sama seperti milik Anda sebelumnya -->
                             <div class="bg-cardBg border border-gray-800 rounded-2xl p-4 shadow-md hover:border-gray-700 transition group">
-                                
                                 <div class="flex items-center justify-between mb-3">
                                     <div class="flex items-center gap-3 min-w-0">
                                         <div class="w-9 h-9 bg-blue-900 rounded-full flex items-center justify-center text-blue-300 font-bold text-sm uppercase flex-shrink-0">
@@ -366,32 +351,27 @@
                                         </div>
                                         <div class="min-w-0">
                                             <h4 class="text-white font-semibold text-xs truncate">{{ $usulan->user->name ?? $usulan->nama_pengusul ?? 'Anonim' }}</h4>
-                                            <p class="text-[10px] text-gray-500 truncate">{{ $usulan->created_at->diffForHumans() }} &bull; Mengusulkan Kuliner</p>
+                                            <p class="text-[10px] text-gray-500 truncate">{{ $usulan->created_at->diffForHumans() }} &bull; Mengusulkan</p>
                                         </div>
                                     </div>
-                                    
                                     <div class="flex-shrink-0">
                                         @if($usulan->status == 'pending')
-                                            <span class="bg-gray-800 text-gray-300 text-[9px] font-bold px-2 py-1 rounded uppercase tracking-wider">Menunggu Validasi</span>
+                                            <span class="bg-gray-800 text-gray-300 text-[9px] font-bold px-2 py-1 rounded uppercase tracking-wider">Menunggu</span>
                                         @elseif($usulan->status == 'approved')
-                                            <span class="bg-green-900/20 text-green-400 text-[9px] font-bold px-2 py-1 rounded uppercase tracking-wider border border-green-800/60">Diverifikasi Peta</span>
+                                            <span class="bg-green-900/20 text-green-400 text-[9px] font-bold px-2 py-1 rounded uppercase tracking-wider border border-green-800/60">Verifikasi</span>
                                         @elseif($usulan->status == 'rejected')
                                             <span class="bg-red-900/20 text-red-400 text-[9px] font-bold px-2 py-1 rounded uppercase tracking-wider border border-red-800/60">Ditolak</span>
                                         @endif
                                     </div>
                                 </div>
-                                
-                                <h5 class="text-sm font-bold text-amber-500 mb-1 group-hover:underline transition uppercase tracking-wide">{{ $usulan->nama_makanan }}</h5>
-                                <p class="text-xs text-gray-300 mb-3 leading-relaxed line-clamp-2">
-                                    {{ Str::limit($usulan->deskripsi, 150) }}
-                                </p>
-                                
+                                <h5 class="text-sm font-bold text-amber-500 mb-1 uppercase tracking-wide">{{ $usulan->nama_makanan }}</h5>
+                                <p class="text-xs text-gray-300 mb-3 leading-relaxed line-clamp-2">{{ Str::limit($usulan->deskripsi, 100) }}</p>
                                 @if(!empty($usulan->foto) && is_array($usulan->foto) && count($usulan->foto) > 0)
                                     <div class="relative group/slider rounded-xl overflow-hidden mb-3 border border-gray-800 bg-gray-900 h-36">
                                         
                                         @if(count($usulan->foto) > 1)
-                                        <div class="absolute top-2 right-2 bg-darkBg/70 text-white text-[9px] font-medium px-2 py-0.5 rounded-full backdrop-blur-sm z-20 border border-gray-700">
-                                            <i class="fa-regular fa-images mr-1 text-primary"></i> 1 / {{ count($usulan->foto) }}
+                                        <div id="counter-{{ $usulan->id }}" class="absolute top-2 right-2 bg-darkBg/70 text-white text-[9px] font-medium px-2 py-0.5 rounded-full backdrop-blur-sm z-20 border border-gray-700">
+                                            <i class="fa-regular fa-images mr-1 text-primary"></i> <span class="current-slide">1</span> / {{ count($usulan->foto) }}
                                         </div>
                                         @endif
 
@@ -404,13 +384,14 @@
                                         </div>
 
                                         @if(count($usulan->foto) > 1)
-                                        <button onclick="document.getElementById('slider-{{ $usulan->id }}').scrollBy({left: -200, behavior: 'smooth'})" 
-                                                class="absolute left-1.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-darkBg/60 text-white flex items-center justify-center opacity-0 group-hover/slider:opacity-100 transition-all hover:bg-primary hover:text-darkBg z-20 border border-gray-700 hover:border-primary">
+                                        <button id="btn-prev-{{ $usulan->id }}" onclick="geserFoto('{{ $usulan->id }}', -1)" 
+                                                class="hidden absolute left-1.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-darkBg/60 text-white items-center justify-center opacity-0 group-hover/slider:opacity-100 transition-all hover:bg-primary hover:text-darkBg z-20 border border-gray-700 hover:border-primary">
                                             <i class="fa-solid fa-chevron-left text-[10px]"></i>
                                         </button>
                                         
-                                        <button onclick="document.getElementById('slider-{{ $usulan->id }}').scrollBy({left: 200, behavior: 'smooth'})" 
-                                                class="absolute right-1.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-darkBg/60 text-white flex items-center justify-center opacity-0 group-hover/slider:opacity-100 transition-all hover:bg-primary hover:text-darkBg z-20 border border-gray-700 hover:border-primary">
+                                        <!-- Tombol Kanan (Next) - Mempertahankan 'flex' -->
+                                        <button id="btn-next-{{ $usulan->id }}" onclick="geserFoto('{{ $usulan->id }}', 1)" 
+                                                class="flex absolute right-1.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-darkBg/60 text-white items-center justify-center opacity-0 group-hover/slider:opacity-100 transition-all hover:bg-primary hover:text-darkBg z-20 border border-gray-700 hover:border-primary">
                                             <i class="fa-solid fa-chevron-right text-[10px]"></i>
                                         </button>
                                         @endif
@@ -430,9 +411,7 @@
                                     </div>
                                     @endif
                                 </div>
-
                             </div>
-                            
                         @empty
                             <div class="text-center py-12 bg-cardBg border border-gray-800 rounded-2xl flex flex-col items-center justify-center">
                                 <div class="text-gray-500 mb-2"><i class="fa-solid fa-plate-wheat text-2xl"></i></div>
@@ -446,7 +425,7 @@
                             <p class="text-[11px] text-gray-600"><i class="fa-solid fa-check-circle mr-1"></i> Semua usulan telah ditampilkan</p>
                         </div>
                         @endif
-
+                        
                     </div>
                 </div>
 
@@ -454,39 +433,28 @@
         </div>
     </section>
 
-{{-- untuk menampilkan marker --}}
+    <!-- Script Leaflet (Biarkan seperti milik Anda) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
-{{-- end untuk menampilkan marker --}}
+    
     <script>
+        // 1. Fungsi global untuk tombol panah (menggeser galeri usulan warga)
+        window.geserFoto = function(usulanId, arah) {
+            const slider = document.getElementById('slider-' + usulanId);
+            if (slider) {
+                const scrollAmount = slider.clientWidth;
+                slider.scrollBy({ left: arah * scrollAmount, behavior: 'smooth' });
+            }
+        };
+
         document.addEventListener("DOMContentLoaded", function() {
-            // 1. Inisialisasi Peta
-            const map = L.map('map', {
-                zoomControl: false 
-            }).setView([-6.8976, 112.0649], 12); 
-
-            // Pindahkan kontrol zoom ke kanan bawah agar tidak tertutup elemen lain
-            L.control.zoom({
-                position: 'bottomright'
-            }).addTo(map);
-
-            // MENGGUNAKAN TILE LAYER GELAP (CartoDB Dark Matter)
-            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                maxZoom: 19,
-                attribution: '&copy; OpenStreetMap'
-            }).addTo(map);
+            // KODE PETA & LOGIKA BAWAAN ANDA (TETAP SAMA SEPERTI SEBELUMNYA)
+            const map = L.map('map', { zoomControl: false }).setView([-6.8976, 112.0649], 12); 
+            L.control.zoom({ position: 'bottomright' }).addTo(map);
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(map);
                         
-            // 3. Ambil data dari tabel detail_makanans (dikirim via controller sebagai $makanans)
             const dataKuliner = @json($makanans ?? []);
-
-            // Buat grup klaster marker
-            const markers = L.markerClusterGroup({
-                spiderfyOnMaxZoom: true,
-                showCoverageOnHover: false,
-                zoomToBoundsOnClick: true
-            });
-
-            // --- TAMBAHAN BARU: Array penampung data pencarian ---
+            const markers = L.markerClusterGroup({ spiderfyOnMaxZoom: true, showCoverageOnHover: false, zoomToBoundsOnClick: true });
             let daftarPencarian = [];
 
             // 4. Looping data dan pasang marker di atas peta
@@ -864,6 +832,63 @@
                 setTimeout(updateCarouselButtons, 100);
             }
 
+            // Ambil semua elemen slider pada bagian Usulan Warga
+            const sliders = document.querySelectorAll('[id^="slider-"]');
+
+            sliders.forEach(slider => {
+                const usulanId = slider.id.replace('slider-', '');
+                
+                // Deklarasi target elemen
+                const counterSpan = document.querySelector(`#counter-${usulanId} .current-slide`);
+                const btnPrev = document.getElementById(`btn-prev-${usulanId}`);
+                const btnNext = document.getElementById(`btn-next-${usulanId}`);
+
+                // Fungsi pusat untuk memperbarui UI (angka & tombol panah)
+                const updateSliderUI = () => {
+                    const scrollLeft = slider.scrollLeft;
+                    const clientWidth = slider.clientWidth;
+                    const scrollWidth = slider.scrollWidth;
+
+                    // Update Angka
+                    if (counterSpan) {
+                        const currentIndex = Math.round(scrollLeft / clientWidth) + 1;
+                        counterSpan.textContent = currentIndex;
+                    }
+
+                    // Logika Visibilitas Tombol Kiri (Prev)
+                    if (btnPrev) {
+                        if (scrollLeft <= 0) {
+                            btnPrev.classList.add('hidden');
+                            btnPrev.classList.remove('flex');
+                        } else {
+                            btnPrev.classList.remove('hidden');
+                            btnPrev.classList.add('flex');
+                        }
+                    }
+
+                    // Logika Visibilitas Tombol Kanan (Next)
+                    if (btnNext) {
+                        // Menggunakan Math.ceil untuk mengantisipasi bug desimal piksel
+                        if (Math.ceil(scrollLeft + clientWidth) >= scrollWidth) {
+                            btnNext.classList.add('hidden');
+                            btnNext.classList.remove('flex');
+                        } else {
+                            btnNext.classList.remove('hidden');
+                            btnNext.classList.add('flex');
+                        }
+                    }
+                };
+
+                // Panggil fungsi segera setelah dirender untuk setup awal
+                setTimeout(updateSliderUI, 100);
+
+                // Pasang event pendengar setiap kali galeri digeser
+                slider.addEventListener('scroll', updateSliderUI);
+                
+                // (Opsional) Update juga saat resolusi/jendela web diubah ukurannya
+                window.addEventListener('resize', updateSliderUI);
+            });
+
             // LOGIKA AUTO-FOCUS DARI URL PARAMETER
             const urlParams = new URLSearchParams(window.location.search);
             const targetLat = urlParams.get('lat');
@@ -932,12 +957,11 @@
         });
     </script>
 
-    <!-- FOOTER -->
+    <!-- FOOTER (Tetap responsif, tidak ada perubahan besar) -->
     <footer class="bg-darkBg border-t border-gray-800 pt-16 pb-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-                
-                <!-- Branding & Identitas Peneliti -->
+                <!-- Branding -->
                 <div>
                     <div class="flex items-center gap-3 mb-4">
                         <div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-darkBg font-bold text-sm">
@@ -957,7 +981,7 @@
                         <p>Teknik Informatika / Universitas PGRI Ronggolawe Tuban</p>
                     </div>
                 </div>
-
+                
                 <!-- Navigasi Aktif (Langsung Mengarah ke Anchor) -->
                 <div>
                     <h5 class="text-white font-semibold mb-6">Navigasi Utama</h5>
@@ -995,11 +1019,8 @@
                     </ul>
                 </div>
             </div>
-
-            <!-- Copyright -->
-            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center sm:text-left">
                 <p class="text-gray-500 text-xs">&copy; 2026 SIG Kuliner Tuban — Skripsi / Tugas Akhir.</p>
-                <p class="text-gray-500 text-xs">Dibuat menggunakan Laravel, Tailwind CSS, & Leaflet JS</p>
                 <!-- Back to top -->
                 <a href="#" class="w-8 h-8 rounded-full border border-gray-700 flex items-center justify-center text-gray-400 hover:text-white hover:border-white transition" title="Kembali ke atas">
                     <i class="fa-solid fa-arrow-up text-xs"></i>
@@ -1007,6 +1028,5 @@
             </div>
         </div>
     </footer>
-
 </body>
 </html>

@@ -13,7 +13,7 @@
                 @csrf
                 
                 <div>
-                    <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Nama Lengkap</label>
+                    <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Nama</label>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                             <i class="fa-solid fa-user text-gray-500"></i>

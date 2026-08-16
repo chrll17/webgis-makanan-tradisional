@@ -4,7 +4,7 @@
     </x-slot:title>
     <div class="w-full max-w-md">
         <div class="text-center mb-8">
-            <a href="/" class="inline-flex items-center gap-3 justify-center mb-4 cursor-pointer">
+            <a href="{{ route('berandaindex') }}" class="inline-flex items-center gap-3 justify-center mb-4 cursor-pointer">
                 <div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center text-darkBg font-bold text-2xl shadow-lg shadow-primary/20">
                     <i class="fa-solid fa-map-location-dot"></i>
                 </div>
@@ -31,7 +31,6 @@
                 <div>
                     <div class="flex items-center justify-between mb-1.5">
                         <label for="password" class="block text-xs font-semibold uppercase tracking-wider text-gray-400">Password</label>
-                        <a href="#" class="text-xs text-primary hover:text-primaryHover transition">Lupa password?</a>
                     </div>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -44,13 +43,6 @@
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
-                </div>
-
-                <div class="flex items-center">
-                    <input id="remember_me" type="checkbox" name="remember" class="w-4 h-4 rounded bg-darkerBg border-gray-700 text-primary focus:ring-primary focus:ring-offset-darkBg">
-                    <label for="remember_me" class="ml-2 block text-sm text-gray-400">
-                        Ingat saya
-                    </label>
                 </div>
 
                 <div class="pt-2">
@@ -83,7 +75,7 @@
         
         <div class="text-center mt-6">
             <a href="{{ route('berandaindex') }}" class="text-sm text-gray-500 hover:text-white transition flex items-center justify-center gap-2">
-                <i class="fa-solid fa-arrow-left"></i> Kembali ke Peta
+                <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
             </a>
         </div>
     </div>
