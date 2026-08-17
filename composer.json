@@ -8,6 +8,9 @@
     "require": {
         "php": "^8.3",
         "ext-intl": "*",
+        "ext-gd": "*",          
+        "ext-fileinfo": "*",    
+        "ext-exif": "*",
         "filament/filament": "*",
         "laravel/framework": "^13.8",
         "laravel/socialite": "*",
