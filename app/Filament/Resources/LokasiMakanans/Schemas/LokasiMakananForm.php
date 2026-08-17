@@ -57,7 +57,24 @@ class LokasiMakananForm
                                 TextInput::make('nama_makanan')
                                     ->label('Nama Makanan')
                                     ->required()
-                                    ->unique(table: Makanan::class, column: 'nama_makanan', ignoreRecord: true),
+                                    // 🔥 VALIDASI ANTI-DUPLIKASI SAAT EDIT 🔥
+                                    ->rule(fn ($record) => function (string $attribute, $value, Closure $fail) use ($record) {
+                                        // Membersihkan spasi di awal/akhir dan mengubah ketikan admin menjadi huruf kecil semua
+                                        $inputBersih = strtolower(trim($value));
+                                        
+                                        // Cek langsung ke database dengan mengubah kolom menjadi huruf kecil semua (LOWER)
+                                        $query = Makanan::whereRaw('LOWER(nama_makanan) = ?', [$inputBersih]);
+                                        
+                                        // Jika sedang mengedit, abaikan ID makanan itu sendiri agar tidak dianggap bentrok dengan dirinya sendiri
+                                        if ($record) {
+                                            $query->where('id', '!=', $record->id);
+                                        }
+                                        
+                                        // Jika datanya ditemukan, gagalkan proses simpan dan munculkan error merah
+                                        if ($query->exists()) {
+                                            $fail('Makanan ini sudah ada di database.');
+                                        }
+                                    }),
                             ])
 
                             // HANYA TAMPILKAN IKON PENSIL DI HALAMAN EDIT (Disembunyikan di Halaman Tambah Data)
@@ -83,26 +100,37 @@ class LokasiMakananForm
                             ->helperText('Pilih makanan atau klik tombol + untuk menambah kategori makanan baru secara langsung.')
 
                             // 🔥 VALIDASI KUSTOM ANTI-DUPLIKAT MENU DI WARUNG YANG SAMA 🔥
-                            ->rules([
-                                fn (Get $get) => function (string $attribute, $value, Closure $fail) use ($get) {
-                                    $lokasiId = $get('lokasi_id'); // Ambil ID warung yang sedang dipilih
-                                    $currentId = request()->route('record'); // Ambil ID baris pivot jika sedang mode edit
+                ->rules([
+                    fn (Get $get, $livewire) => function (string $attribute, $value, Closure $fail) use ($get, $livewire) {
+                        $lokasiId = $get('lokasi_id'); // Ambil ID warung yang sedang dipilih
+                        
+                        // Deteksi ID record yang sedang diedit secara aman di Filament (Mendukung Page, Modal, & Relation Manager)
+                        $currentId = null;
+                        if (property_exists($livewire, 'record') && $livewire->record) {
+                            $currentId = $livewire->record->id;
+                        } elseif (method_exists($livewire, 'getRecord') && $livewire->getRecord()) {
+                            $currentId = $livewire->getRecord()->id;
+                        } elseif (method_exists($livewire, 'getMountedActionRecord') && $livewire->getMountedActionRecord()) {
+                            $currentId = $livewire->getMountedActionRecord()->id;
+                        } else {
+                            $currentId = request()->route('record');
+                        }
 
-                                    // Jika makanan dan warung sudah dipilih, kita cek ke tabel pivot lokasi_makanans
-                                    if ($value && $lokasiId) {
-                                        $exists = LokasiMakanan::where('makanan_id', $value)
-                                            ->where('lokasi_id', $lokasiId)
-                                            // Pengecualian ID baris saat ini jika sedang dalam mode edit
-                                            ->when($currentId, fn ($query) => $query->where('id', '!=', $currentId))
-                                            ->exists();
+                        // Jika makanan dan warung sudah dipilih, kita cek ke tabel pivot lokasi_makanans
+                        if ($value && $lokasiId) {
+                            $exists = LokasiMakanan::where('makanan_id', $value)
+                                ->where('lokasi_id', $lokasiId)
+                                // Pengecualian ID baris saat ini agar tidak bentrok dengan dirinya sendiri saat diedit
+                                ->when($currentId, fn ($query) => $query->where('id', '!=', $currentId))
+                                ->exists();
 
-                                        // Jika kombinasi warung dan makanan ini sudah ada di database, batalkan
-                                        if ($exists) {
-                                            $fail('Makanan ini sudah terdaftar di tempat tersebut');
-                                        }
-                                    }
-                                },
-                            ]),
+                            // Jika kombinasi warung dan makanan ini sudah ada di database, batalkan
+                            if ($exists) {
+                                $fail('Makanan ini sudah terdaftar di tempat tersebut.');
+                            }
+                        }
+                    },
+                ]),
                     ]),
 
                 // ==========================================
