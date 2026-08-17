@@ -57,24 +57,7 @@ class LokasiMakananForm
                                 TextInput::make('nama_makanan')
                                     ->label('Nama Makanan')
                                     ->required()
-                                    // 🔥 VALIDASI ANTI-DUPLIKASI SAAT EDIT 🔥
-                                    ->rule(fn ($record) => function (string $attribute, $value, Closure $fail) use ($record) {
-                                        // Membersihkan spasi di awal/akhir dan mengubah ketikan admin menjadi huruf kecil semua
-                                        $inputBersih = strtolower(trim($value));
-                                        
-                                        // Cek langsung ke database dengan mengubah kolom menjadi huruf kecil semua (LOWER)
-                                        $query = Makanan::whereRaw('LOWER(nama_makanan) = ?', [$inputBersih]);
-                                        
-                                        // Jika sedang mengedit, abaikan ID makanan itu sendiri agar tidak dianggap bentrok dengan dirinya sendiri
-                                        if ($record) {
-                                            $query->where('id', '!=', $record->id);
-                                        }
-                                        
-                                        // Jika datanya ditemukan, gagalkan proses simpan dan munculkan error merah
-                                        if ($query->exists()) {
-                                            $fail('Makanan ini sudah ada di database.');
-                                        }
-                                    }),
+                                    ->unique(table: Makanan::class, column: 'nama_makanan', ignoreRecord: true),
                             ])
 
                             // HANYA TAMPILKAN IKON PENSIL DI HALAMAN EDIT (Disembunyikan di Halaman Tambah Data)
